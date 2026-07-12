@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Tic Tac Toe</title>
+  <meta name="description"
+    content="Experience a futuristic 3D Tic Tac Toe game with smooth glassmorphism, dynamic tilt parallax, animated neon glowing marks, real-time particle effects, and retro synthesizer audio.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Import Orbitron for futuristic HUD and Outfit for clean copy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+  <!-- Animated background particles canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Confetti overlay canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main glass container -->
+  <main class="app-container" id="app-container">
+
+    <!-- Top settings and utility bar -->
+    <header class="game-header">
+      <!-- <h1 class="logo">NEON <span class="accent-text">3D</span></h1> -->
+      <div class="system-controls">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme">
+          <!-- Light Theme Icon -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <!-- Dark Theme Icon -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button id="sound-toggle" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
+          <!-- Sound On Icon -->
+          <svg class="sound-on-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9.5H4.5v5h3.25L12 18.75z" />
+          </svg>
+          <!-- Sound Off Icon (Muted) -->
+          <svg class="sound-off-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M5.586 15H4.5v-5h1.086l4.707-4.707A1 1 0 0112 6v12a1 1 0 01-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scoreboard and Turn Stats -->
+    <section class="hud-panel">
+      <!-- Active Turn Display -->
+      <div class="turn-indicator" id="turn-indicator">
+        <span class="indicator-prefix">TURN: </span>
+        <span class="active-player-name" id="active-player">PLAYER X</span>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="moves-counter">MOVES: <span id="move-count">0</span>/9</div>
+      </div>
+
+      <!-- Score cards -->
+      <div class="scoreboard">
+        <div class="score-card player-x-card" id="card-x">
+          <div class="card-label" id="label-x">PLAYER X</div>
+          <div class="card-value" id="score-x">0</div>
+        </div>
+        <div class="score-card draw-card">
+          <div class="card-label">DRAWS</div>
+          <div class="card-value" id="score-draws">0</div>
+        </div>
+        <div class="score-card player-o-card" id="card-o">
+          <div class="card-label" id="label-o">PLAYER O</div>
+          <div class="card-value" id="score-o">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Perspective Area -->
+    <section class="game-viewport" id="game-viewport">
+      <div class="board-3d-wrapper" id="board-wrapper">
+        <div class="board-3d" id="board">
+          <!-- 3D Board Grid Cells -->
+          <button class="cell" data-index="0" aria-label="Cell Top Left"></button>
+          <button class="cell" data-index="1" aria-label="Cell Top Middle"></button>
+          <button class="cell" data-index="2" aria-label="Cell Top Right"></button>
+
+          <button class="cell" data-index="3" aria-label="Cell Center Left"></button>
+          <button class="cell" data-index="4" aria-label="Cell Center Middle"></button>
+          <button class="cell" data-index="5" aria-label="Cell Center Right"></button>
+
+          <button class="cell" data-index="6" aria-label="Cell Bottom Left"></button>
+          <button class="cell" data-index="7" aria-label="Cell Bottom Middle"></button>
+          <button class="cell" data-index="8" aria-label="Cell Bottom Right"></button>
+
+          <!-- The dynamic winning line that draws across columns/rows -->
+          <div class="winning-line" id="winning-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Buttons -->
+    <footer class="game-controls">
+      <button id="btn-new-game" class="primary-btn glow-btn">
+        <span class="btn-text">NEW GAME</span>
+      </button>
+      <button id="btn-reset-score" class="secondary-btn">
+        <span class="btn-text">RESET SCORE</span>
+      </button>
+    </footer>
+
+    <!-- Game setup overlay -->
+    <div class="setup-modal visible" id="setup-modal">
+      <div class="modal-content glass-card">
+        <h2>PLAYER SETUP</h2>
+        <p>ENTER CYBERSPACE NAMES</p>
+        <div class="input-group">
+          <label for="setup-name-x">PLAYER X (CYAN)</label>
+          <input type="text" id="setup-name-x" value="PLAYER X" maxlength="24" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="setup-name-o">PLAYER O (MAGENTA)</label>
+          <input type="text" id="setup-name-o" value="PLAYER O" maxlength="24" autocomplete="off">
+        </div>
+        <button id="btn-start-game" class="primary-btn glow-btn">ENTER GRID</button>
+      </div>
+    </div>
+
+    <!-- Winner announcement overlay -->
+    <div class="announcement-modal" id="announcement-modal">
+      <div class="modal-content glass-card">
+        <h2 id="announcement-title">VICTORY!</h2>
+        <p id="announcement-subtitle">PLAYER X CONQUERS THE GRID</p>
+        <button id="btn-modal-close" class="primary-btn glow-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
