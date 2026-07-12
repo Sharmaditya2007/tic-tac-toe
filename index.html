@@ -30,20 +30,6 @@
     <header class="game-header">
       <!-- <h1 class="logo">NEON <span class="accent-text">3D</span></h1> -->
       <div class="system-controls">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme">
-          <!-- Light Theme Icon -->
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-          </svg>
-          <!-- Dark Theme Icon -->
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
         <button id="sound-toggle" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
           <!-- Sound On Icon -->
           <svg class="sound-on-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -129,14 +115,15 @@
     <div class="setup-modal visible" id="setup-modal">
       <div class="modal-content glass-card">
         <h2>PLAYER SETUP</h2>
-        <p>ENTER CYBERSPACE NAMES</p>
+        <p>ENTER CYBERSPACE NAME</p>
         <div class="input-group">
-          <label for="setup-name-x">PLAYER X (CYAN)</label>
-          <input type="text" id="setup-name-x" value="PLAYER X" maxlength="24" autocomplete="off">
+          <label for="setup-name-x">PLAYER NAME (CYAN)</label>
+          <input type="text" id="setup-name-x" value="PLAYER" maxlength="24" autocomplete="off">
         </div>
         <div class="input-group">
-          <label for="setup-name-o">PLAYER O (MAGENTA)</label>
-          <input type="text" id="setup-name-o" value="PLAYER O" maxlength="24" autocomplete="off">
+          <label>OPPONENT (MAGENTA)</label>
+          <input type="text" id="setup-name-o" value="COMPUTER" readonly disabled
+            style="opacity: 0.7; cursor: not-allowed;">
         </div>
         <button id="btn-start-game" class="primary-btn glow-btn">ENTER GRID</button>
       </div>

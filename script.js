@@ -46,7 +46,6 @@ const scoreDrawsEl = document.getElementById('score-draws');
 const board = document.getElementById('board');
 const boardWrapper = document.getElementById('board-wrapper');
 const winningLine = document.getElementById('winning-line');
-const themeToggle = document.getElementById('theme-toggle');
 const soundToggle = document.getElementById('sound-toggle');
 const btnNewGame = document.getElementById('btn-new-game');
 const btnResetScore = document.getElementById('btn-reset-score');
@@ -85,9 +84,9 @@ function loadData() {
     isMuted = localStorage.getItem('tic-tac-toe-muted-3d') === 'true';
 
     // Retrieve player name configs
-    playerNames.X = localStorage.getItem('tic-tac-toe-player-x') || 'PLAYER X';
-    playerNames.O = localStorage.getItem('tic-tac-toe-player-o') || 'PLAYER O';
-    
+    playerNames.X = localStorage.getItem('tic-tac-toe-player-x') || 'PLAYER';
+    playerNames.O = 'COMPUTER';
+
     labelX.textContent = playerNames.X.toUpperCase();
     labelO.textContent = playerNames.O.toUpperCase();
     setupNameX.value = playerNames.X;
@@ -127,15 +126,15 @@ function playSound(type) {
         // Synthetic organic popping sound
         const oscClick = audioCtx.createOscillator();
         const gainClick = audioCtx.createGain();
-        
+
         oscClick.type = 'triangle';
         oscClick.frequency.setValueAtTime(320, now);
         oscClick.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-        
+
         gainClick.gain.setValueAtTime(0.001, now);
         gainClick.gain.linearRampToValueAtTime(0.18, now + 0.01);
         gainClick.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        
+
         oscClick.connect(gainClick);
         gainClick.connect(audioCtx.destination);
         oscClick.start(now);
@@ -146,14 +145,14 @@ function playSound(type) {
         // Extremely subtle static ticking sound
         const oscHover = audioCtx.createOscillator();
         const gainHover = audioCtx.createGain();
-        
+
         oscHover.type = 'sine';
         oscHover.frequency.setValueAtTime(520, now);
-        
+
         gainHover.gain.setValueAtTime(0.001, now);
         gainHover.gain.linearRampToValueAtTime(0.02, now + 0.005);
         gainHover.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-        
+
         oscHover.connect(gainHover);
         gainHover.connect(audioCtx.destination);
         oscHover.start(now);
@@ -167,15 +166,15 @@ function playSound(type) {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           const startDelay = idx * 0.07;
-          
+
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + startDelay);
           osc.frequency.linearRampToValueAtTime(freq * 1.008, now + startDelay + 0.25);
-          
+
           gain.gain.setValueAtTime(0.001, now + startDelay);
           gain.gain.linearRampToValueAtTime(0.08, now + startDelay + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + startDelay + 0.4);
-          
+
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now + startDelay);
@@ -188,11 +187,11 @@ function playSound(type) {
         const oscDraw = audioCtx.createOscillator();
         const gainDraw = audioCtx.createGain();
         const filterDraw = audioCtx.createBiquadFilter();
-        
+
         oscDraw.type = 'sawtooth';
         oscDraw.frequency.setValueAtTime(260, now);
         oscDraw.frequency.linearRampToValueAtTime(80, now + 0.4);
-        
+
         filterDraw.type = 'lowpass';
         filterDraw.frequency.setValueAtTime(450, now);
         filterDraw.frequency.linearRampToValueAtTime(150, now + 0.4);
@@ -200,11 +199,11 @@ function playSound(type) {
         gainDraw.gain.setValueAtTime(0.001, now);
         gainDraw.gain.linearRampToValueAtTime(0.08, now + 0.05);
         gainDraw.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        
+
         oscDraw.connect(filterDraw);
         filterDraw.connect(gainDraw);
         gainDraw.connect(audioCtx.destination);
-        
+
         oscDraw.start(now);
         oscDraw.stop(now + 0.42);
         break;
@@ -214,22 +213,22 @@ function playSound(type) {
         const oscErr = audioCtx.createOscillator();
         const gainErr = audioCtx.createGain();
         const filterErr = audioCtx.createBiquadFilter();
-        
+
         oscErr.type = 'sawtooth';
         oscErr.frequency.setValueAtTime(140, now);
         oscErr.frequency.setValueAtTime(130, now + 0.08);
-        
+
         filterErr.type = 'lowpass';
         filterErr.frequency.setValueAtTime(280, now);
 
         gainErr.gain.setValueAtTime(0.001, now);
         gainErr.gain.linearRampToValueAtTime(0.12, now + 0.02);
         gainErr.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        
+
         oscErr.connect(filterErr);
         filterErr.connect(gainErr);
         gainErr.connect(audioCtx.destination);
-        
+
         oscErr.start(now);
         oscErr.stop(now + 0.18);
         break;
@@ -252,7 +251,6 @@ function setupEventListeners() {
   });
 
   // Controls bar triggers
-  themeToggle.addEventListener('click', toggleTheme);
   soundToggle.addEventListener('click', toggleMute);
   btnNewGame.addEventListener('click', () => {
     playSound('hover');
@@ -275,18 +273,17 @@ function setupEventListeners() {
 
   // Start Game profile submission trigger
   btnStartGame.addEventListener('click', () => {
-    playerNames.X = setupNameX.value.trim() || 'PLAYER X';
-    playerNames.O = setupNameO.value.trim() || 'PLAYER O';
-    
+    playerNames.X = setupNameX.value.trim() || 'PLAYER';
+    playerNames.O = 'COMPUTER';
+
     localStorage.setItem('tic-tac-toe-player-x', playerNames.X);
-    localStorage.setItem('tic-tac-toe-player-o', playerNames.O);
-    
+
     labelX.textContent = playerNames.X.toUpperCase();
     labelO.textContent = playerNames.O.toUpperCase();
-    
+
     playSound('click');
     setupModal.classList.remove('visible');
-    
+
     updateTurnIndicator();
   });
 
@@ -302,21 +299,29 @@ function setupEventListeners() {
 }
 
 function handleCellClick(e) {
+  if (!isGameActive || currentPlayer === 'O') {
+    return;
+  }
   const cell = e.currentTarget;
   const index = parseInt(cell.getAttribute('data-index'));
 
   // Prevent double clicks or moves after game ends
-  if (boardState[index] !== null || !isGameActive) {
+  if (boardState[index] !== null) {
     triggerBoardShake();
     playSound('error');
     return;
   }
 
+  makeMove(index);
+}
+
+function makeMove(index) {
   // Record Move
   boardState[index] = currentPlayer;
   moveCount++;
   moveCountEl.textContent = moveCount;
 
+  const cell = cells[index];
   // Add animations visually
   cell.classList.add('marked', currentPlayer === 'X' ? 'marked-x' : 'marked-o');
   cell.setAttribute('aria-label', `Cell ${index + 1} marked by Player ${currentPlayer}`);
@@ -332,7 +337,95 @@ function handleCellClick(e) {
     // Alternate turn
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
     updateTurnIndicator();
+
+    // Trigger AI move if it is O's turn
+    if (currentPlayer === 'O' && isGameActive) {
+      triggerComputerMove();
+    }
   }
+}
+
+function triggerComputerMove() {
+  // Update turn indicator text to show thinking status
+  activePlayerEl.textContent = "CALCULATING...";
+
+  // Wait a short time to simulate computer calculation delay
+  setTimeout(() => {
+    if (!isGameActive || currentPlayer !== 'O') return;
+
+    // Find best move via Minimax
+    const bestMoveInfo = getBestMove(boardState, 'O');
+    const bestMoveIndex = bestMoveInfo.index;
+
+    // Play the move
+    makeMove(bestMoveIndex);
+  }, 800);
+}
+
+// Minimax algorithm for Tic-Tac-Toe
+function getBestMove(board, player) {
+  const availSpots = board.reduce((acc, val, idx) => {
+    if (val === null) acc.push(idx);
+    return acc;
+  }, []);
+
+  if (checkWinningState(board, 'X')) {
+    return { score: -10 };
+  } else if (checkWinningState(board, 'O')) {
+    return { score: 10 };
+  } else if (availSpots.length === 0) {
+    return { score: 0 };
+  }
+
+  const moves = [];
+  for (let i = 0; i < availSpots.length; i++) {
+    const move = {};
+    move.index = availSpots[i];
+
+    board[availSpots[i]] = player;
+
+    if (player === 'O') {
+      const result = getBestMove(board, 'X');
+      move.score = result.score;
+    } else {
+      const result = getBestMove(board, 'O');
+      move.score = result.score;
+    }
+
+    board[availSpots[i]] = null;
+    moves.push(move);
+  }
+
+  let bestMove;
+  if (player === 'O') {
+    let bestScore = -10000;
+    for (let i = 0; i < moves.length; i++) {
+      if (moves[i].score > bestScore) {
+        bestScore = moves[i].score;
+        bestMove = i;
+      }
+    }
+  } else {
+    let bestScore = 10000;
+    for (let i = 0; i < moves.length; i++) {
+      if (moves[i].score < bestScore) {
+        bestScore = moves[i].score;
+        bestMove = i;
+      }
+    }
+  }
+
+  return moves[bestMove];
+}
+
+function checkWinningState(board, player) {
+  for (let combination of winningCombinations) {
+    const [a, b, c] = combination;
+    if (board[a] === player && board[b] === player && board[c] === player) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function checkWin() {
@@ -347,14 +440,14 @@ function checkWin() {
 
 function handleWin(combination) {
   isGameActive = false;
-  
+
   // Highlight cells
   combination.forEach(idx => {
     const cell = cells[idx];
     cell.classList.add('winner-cell');
     // Align cell outline glowing variable
     cell.style.setProperty(
-      '--win-glow-color', 
+      '--win-glow-color',
       currentPlayer === 'X' ? 'var(--player-x-color)' : 'var(--player-o-color)'
     );
   });
@@ -375,13 +468,13 @@ function handleWin(combination) {
   setTimeout(() => {
     const title = document.getElementById('announcement-title');
     const subtitle = document.getElementById('announcement-subtitle');
-    
+
     const winnerName = currentPlayer === 'X' ? playerNames.X : playerNames.O;
-    
+
     title.textContent = "VICTORY!";
     title.style.color = currentPlayer === 'X' ? 'var(--player-x-color)' : 'var(--player-o-color)';
     title.style.textShadow = currentPlayer === 'X' ? 'var(--player-x-glow)' : 'var(--player-o-glow)';
-    
+
     subtitle.textContent = `${winnerName.toUpperCase()} CONQUERS THE GRID`;
     announcementModal.classList.add('visible');
   }, 1000);
@@ -398,11 +491,11 @@ function handleDraw() {
   setTimeout(() => {
     const title = document.getElementById('announcement-title');
     const subtitle = document.getElementById('announcement-subtitle');
-    
+
     title.textContent = "DRAW";
     title.style.color = 'var(--text-color)';
     title.style.textShadow = 'none';
-    
+
     subtitle.textContent = "THE GRID IS MATCHED";
     announcementModal.classList.add('visible');
   }, 1000);
@@ -410,7 +503,7 @@ function handleDraw() {
 
 function drawWinningLine(combination, winner) {
   const [a, , c] = combination;
-  
+
   // Cell position coordinates (percentage based relative to board)
   const x1 = (a % 3) * 33.33 + 16.67;
   const y1 = Math.floor(a / 3) * 33.33 + 16.67;
@@ -428,12 +521,12 @@ function drawWinningLine(combination, winner) {
 
   winningLine.style.background = color;
   winningLine.style.boxShadow = shadow;
-  
+
   // Pivot placement at cell start
   winningLine.style.left = `${x1}%`;
   winningLine.style.top = `${y1}%`;
   winningLine.style.transform = `translateZ(20px) rotate(${angle}deg)`;
-  
+
   winningLine.classList.add('active');
 
   // Trigger reflow to animate length increase
@@ -451,7 +544,7 @@ function triggerBoardShake() {
 
 function updateTurnIndicator() {
   activePlayerEl.className = 'active-player-name';
-  
+
   // Highlight active player's scorecard
   if (cardX && cardO) {
     cardX.classList.remove('active-turn');
@@ -517,22 +610,7 @@ function startNewGame() {
 
 // 6. Theme Switching
 function initTheme() {
-  const savedTheme = localStorage.getItem('tic-tac-toe-theme-3d');
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-theme');
-  } else {
-    document.body.classList.remove('light-theme');
-  }
-}
-
-function toggleTheme() {
-  const isLight = document.body.classList.toggle('light-theme');
-  try {
-    localStorage.setItem('tic-tac-toe-theme-3d', isLight ? 'light' : 'dark');
-  } catch (e) {
-    console.error(e);
-  }
-  playSound('hover');
+  document.body.classList.remove('light-theme');
 }
 
 // 7. Sound Toggle Configuration
@@ -560,7 +638,7 @@ function toggleMute() {
 // 8. Board Parallax Tilt Effect
 function handleBoardTilt(e) {
   const rect = boardWrapper.getBoundingClientRect();
-  
+
   // Find wrapper center coordinates
   const wrapperCenterX = rect.left + rect.width / 2;
   const wrapperCenterY = rect.top + rect.height / 2;
@@ -592,13 +670,13 @@ class Particle {
     this.x = Math.random() * canvas.width;
     this.y = Math.random() * canvas.height;
     this.radius = Math.random() * 4 + 1.2;
-    
+
     // Slow drift velocity vectors
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 0.3 + 0.1;
     this.vx = Math.cos(angle) * speed;
     this.vy = Math.sin(angle) * speed;
-    
+
     this.opacity = Math.random() * 0.4 + 0.2;
   }
 
@@ -635,10 +713,10 @@ class Particle {
     } else {
       // Glowing neon colors
       const typeCyan = this.radius > 3.2;
-      ctx.fillStyle = typeCyan 
-        ? `rgba(0, 240, 255, ${this.opacity})` 
+      ctx.fillStyle = typeCyan
+        ? `rgba(0, 240, 255, ${this.opacity})`
         : `rgba(255, 0, 127, ${this.opacity})`;
-        
+
       if (this.radius > 3.5) {
         ctx.shadowBlur = 8;
         ctx.shadowColor = typeCyan ? '#00f0ff' : '#ff007f';
@@ -695,7 +773,7 @@ function initParticles() {
 
         if (dist < 100) {
           const strength = (100 - dist) / 100 * 0.15;
-          ctx.strokeStyle = isLight 
+          ctx.strokeStyle = isLight
             ? `rgba(124, 58, 237, ${strength})`
             : `rgba(139, 92, 246, ${strength})`;
           ctx.lineWidth = 0.8;
@@ -728,18 +806,18 @@ class ConfettiPiece {
     this.x = x;
     this.y = y;
     this.size = Math.random() * 7 + 5;
-    
+
     // Spread upwards & outwards
     const angle = Math.random() * Math.PI - Math.PI; // Upper hemisphere angle
     const velocity = Math.random() * 11 + 6;
     this.vx = Math.cos(angle) * velocity;
     this.vy = Math.sin(angle) * velocity;
-    
+
     this.gravity = 0.28;
     this.friction = 0.97;
     this.rotation = Math.random() * 360;
     this.rotationSpeed = (Math.random() - 0.5) * 8;
-    
+
     // Cyberpunk themed particle colors
     this.color = ['#00f0ff', '#ff007f', '#8b5cf6', '#ffffff', '#ffeb3b'][Math.floor(Math.random() * 5)];
     this.opacity = 1.0;
@@ -814,7 +892,7 @@ function initKeyboardNav() {
   cells.forEach((cell, idx) => {
     cell.addEventListener('keydown', (e) => {
       let targetIdx = -1;
-      
+
       switch (e.key) {
         case 'ArrowRight':
           targetIdx = idx + 1;
